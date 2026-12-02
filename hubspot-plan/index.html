@@ -490,14 +490,14 @@ footer { padding-block: 28px 48px; color: var(--muted); font-size: .88rem; }
         <p class="scale-cap">Total score = Fit (up to 60) + Engagement (up to 100, last 90 days), so 160 at most.</p>
       </div>
       <ul class="bands">
-        <li><span class="chip nurture">Nurture</span><span class="range">0–69</span><span>No release. Marketing keeps nurturing.</span><span class="where">Lives in HubSpot. In Salesforce only as an unreleased lead, if they join a campaign</span></li>
+        <li><span class="chip nurture">Nurture</span><span class="range">0–69</span><span>No release. Marketing keeps nurturing.</span><span class="where">Lives in HubSpot. In Salesforce as a lead with a rep, never sent as an MQL</span></li>
         <li><span class="chip warm">Warm</span><span class="range">70–99</span><span>Marketing may release, with one tick.</span><span class="where">HubSpot, then Salesforce once released</span></li>
         <li><span class="chip hot">Hot</span><span class="range">100+</span><span>Released automatically, within 15 minutes.</span><span class="where">Salesforce, as MQL</span></li>
       </ul>
       <ol class="steps">
         <li><span><strong>The score is split.</strong> Salesforce scores fit, events and requests; HubSpot scores email clicks, visits and downloads and sends one HubSpot Digital Score. Salesforce adds them into the total. <span class="why">Why: each system scores what it can see, and HubSpot cannot read campaign member status. HubSpot may take over the whole score later.</span></span></li>
         <li><span><strong>Salesforce shows three fields:</strong> Fit Score, Engagement Score and Total Score. Sales sees all three, as the model asks.</span></li>
-        <li><span><strong>Release happens in Salesforce.</strong> Every HubSpot person arrives as an unreleased lead (no alert, no rep queue). Hot releases automatically; Warm when Marketing ticks Release to Sales in HubSpot. HubSpot sees the score and the release status.</span></li>
+        <li><span><strong>Release happens in Salesforce.</strong> Every HubSpot person arrives as a lead routed to a rep, like a website lead, and is not an MQL until released (corrected 2 Dec: no marketing queue, because the release sends the MQL to the lead's owner). Hot releases automatically; Warm when Marketing ticks Release to Sales in HubSpot. HubSpot sees the score and the release status.</span></li>
         <li><span><strong>A released lead arrives as MQL.</strong> Within one business day Sales accepts it as SQL or returns it with a required reason. The queue will sit in Noodle's Today.</span></li>
         <li><span><strong>A returned or Closed Lost lead</strong> keeps its fit points, loses its engagement points and must qualify again.</span></li>
       </ol>
@@ -523,7 +523,7 @@ footer { padding-block: 28px 48px; color: var(--muted); font-size: .88rem; }
       <ol class="steps">
         <li><span><strong>Two doors, one per kind of campaign.</strong> Events, webinars and Sales campaigns are created in Salesforce, as today: they need attendance, the partner and the parent event, which only Salesforce holds. Email, digital and paid campaigns are created in HubSpot, from the forms phase. <span class="why">Why one door per kind: the same campaign created in both tools is a duplicate nobody can untangle.</span></span></li>
         <li><span><strong>Each member has one writer.</strong> HubSpot writes what it captures. Zoom, the Attendance button and reps keep writing what they write today. <span class="why">Why: two tools setting the same member's status is where campaign counts drift.</span></span></li>
-        <li><span><strong>A member must exist in Salesforce.</strong> So a campaign response creates the person there as an unreleased lead: no alert, no rep's queue, not MQL. Release still follows the score.</span></li>
+        <li><span><strong>A member must exist in Salesforce.</strong> So a campaign response creates the person there as a lead routed to a rep, not an MQL until released. Release still follows the score.</span></li>
         <li><span><strong>HubSpot writes only the campaign's own statuses.</strong> Salesforce silently ignores a status the campaign lacks and leaves the member on Invited. That already happens with webinar sign-ups.</span></li>
         <li><span><strong>Email sends and opens stop becoming members (recommended).</strong> They are 83% of new members today, most of them written by Pardot. Email results stay in HubSpot; Salesforce campaigns keep the responses Sales acts on.</span></li>
       </ol>
@@ -951,7 +951,7 @@ Rules: follow this folder's CLAUDE.md. Every load and setting runs on the pilot 
       done: "Both test doctors show a HubSpot Digital Score in Salesforce." },
     { id: "27", phase: "E", owners: ["daria"], where: "Salesforce", time: "2 days", waits: ["G4"],
       title: "Build the sales handoff",
-      text: "Build the score in Salesforce from lead-scoring-spec.md, behind an on/off switch that stays off. Every HubSpot person arrives as an unreleased lead (marketing queue, no alert). A released lead becomes MQL and goes to the rep, who accepts it as SQL or returns it with a required reason within one business day, in a custom accept / return window.",
+      text: "Build the score in Salesforce from lead-scoring-spec.md, behind an on/off switch that stays off. Every HubSpot person arrives as a lead routed to a rep (no marketing queue: the release sends the MQL to the lead's owner). A released lead becomes MQL and the rep gets it, who accepts it as SQL or returns it with a required reason within one business day, in a custom accept / return window.",
       tell: "Build the score and the MQL handoff from lead-scoring-spec.md. Show Cory a picture of the scores and the accept / return window before building any screen.",
       done: "One test lead goes MQL to accepted; another is returned with a reason." },
     { id: "28", phase: "E", owners: ["cory"], where: "Claude Code", time: "1 day", waits: ["26"],
